@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend build & cache files
+frontend/dist/
+frontend/dist-ssr/
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local databases and credentials
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# Local build artifacts
+.dist/
+
+# Protect all local environment files
+.env.*
+!.env.example
+
+# Local databases and credentials
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# Local build artifacts
+.dist/
