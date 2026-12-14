@@ -2,7 +2,7 @@
 
 LifePilot AI is a full-stack adaptive life and schedule management platform designed to help students, employees, and freelancers plan tasks, detect scheduling conflicts, recover from delays, and simulate schedule changes safely.
 
-> **Current Stage:** Step 8 – Auth, PostgreSQL Schema, Task CRUD, Gemini NL Extraction, Deterministic Scheduler & Dynamic Recovery Engine.
+> **Current Stage:** Step 11 – Complete Responsive Frontend Dashboard UI connected to Auth, Tasks & Gemini Extraction, Adaptive Schedule, Recovery, What-If Simulator & Productivity Analytics.
 
 ---
 
@@ -128,3 +128,10 @@ All endpoints except `/` and `/health` require `Authorization: Bearer <access_to
 - `POST /api/v1/recovery/delay` – Report extra/updated remaining task minutes, log delay, and create a `PENDING` recovery proposal
 - `POST /api/v1/recovery/interruption` – Report an unexpected unavailable window and create a `PENDING` recovery proposal
 - `POST /api/v1/recovery/analyze` – Detect missed planned blocks and delayed tasks and create a `PENDING` recovery proposal
+
+### What-If Schedule Simulator
+- `POST /api/v1/what-if/simulate` – Run an isolated in-memory schedule simulation with task overrides, hypothetical tasks, and temporary interruptions (zero database writes)
+
+### Productivity Intelligence Engine
+- `GET /api/v1/analytics/productivity` – Full timezone-aware, date-range-filterable analytics report (completion rates, planned vs. actual execution, delayed/overdue & frequently postponed tasks, daily/weekly trends, patterns, deterministic insights & recommendations, and explicit data limitations; strictly read-only)
+- `GET /api/v1/analytics/overview` – Concise dashboard KPI summary derived from real user records (strictly read-only)

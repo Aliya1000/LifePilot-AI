@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "../../context/AuthContext";
 
 /**
  * Sticky futuristic glassmorphic navigation bar for the public landing experience.
  */
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { isAuthenticated } = useAuth();
 
   const navLinks = [
     { label: "Features", href: "#features" },
@@ -78,18 +80,29 @@ export default function Navbar() {
 
         {/* Desktop Auth / CTA Actions */}
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            to="/auth?mode=signin"
-            className="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"
-          >
-            Sign In
-          </Link>
-          <Link
-            to="/auth?mode=signup"
-            className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(59,130,246,0.35)] transition hover:from-blue-500 hover:to-purple-500 hover:shadow-[0_0_30px_rgba(139,92,246,0.5)]"
-          >
-            Get Started
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              to="/app"
+              className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(59,130,246,0.35)] transition hover:from-blue-500 hover:to-purple-500 hover:shadow-[0_0_30px_rgba(139,92,246,0.5)]"
+            >
+              Open Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                to="/auth?mode=signin"
+                className="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/auth?mode=signup"
+                className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(59,130,246,0.35)] transition hover:from-blue-500 hover:to-purple-500 hover:shadow-[0_0_30px_rgba(139,92,246,0.5)]"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -125,20 +138,32 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3">
-                <Link
-                  to="/auth?mode=signin"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-white/10 px-4 py-2.5 text-center text-sm font-medium text-slate-200 transition hover:bg-white/5"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/auth?mode=signup"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
-                >
-                  Get Started
-                </Link>
+                {isAuthenticated ? (
+                  <Link
+                    to="/app"
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  >
+                    Open Dashboard
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      to="/auth?mode=signin"
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg border border-white/10 px-4 py-2.5 text-center text-sm font-medium text-slate-200 transition hover:bg-white/5"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      to="/auth?mode=signup"
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                    >
+                      Get Started
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

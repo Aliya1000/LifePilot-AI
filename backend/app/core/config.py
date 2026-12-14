@@ -15,10 +15,12 @@ class Settings(BaseSettings):
     environment: str = "development"
     debug: bool = True
 
-    # CORS origins allowed to call the backend during local development
+    # CORS origins allowed to call the backend during local development & preview
     allowed_origins: List[str] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
     ]
 
     # PostgreSQL connection URL loaded from backend/.env (never use SQLite)
